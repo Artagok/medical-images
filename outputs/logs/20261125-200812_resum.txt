@@ -1,0 +1,6 @@
+Tanda 20261125-200812: 10 h 02 min en total | GPU: NVIDIA GeForce RTX 4070 Ti
+prova               durada  estat                                               resultats
+resnet50        1 h 39 min  OK                                                  outputs\experiments\20261125-200823_resnet50_basic
+dinov3          3 h 47 min  OK                                                  outputs\experiments\20261125-214732_dinov3_vits16
+yolox_m         1 h 37 min  OK                                                  outputs\experiments\20261126-013449_yolox_m
+yolo11m         2 h 57 min  OK                                                  outputs\experiments\20261126-031239_yolo11m

@@ -1,0 +1,8 @@
+{
+  "imatge": 0.2349347025156021,
+  "pacient": 0.6640928387641907,
+  "sensibilitat_minima": 0.9,
+  "triat_a": "val",
+  "agregacio_pacient": "max",
+  "tta": false
+}

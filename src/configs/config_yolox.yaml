@@ -1,0 +1,21 @@
+# YOLOX-S: un detector complet que calcula la seva pròpia pèrdua (tasca: deteccio).
+# S'entrena amb el nostre bucle (train.py): mateix optimitzador, early stopping,
+# historial i avaluació que la resta de models.
+#
+# Només s'hi posa el que canvia; la resta ve del fitxer de `hereta`.
+# Per a YOLOX-M: backbone: yolox_m  i  pesos_detector: .../yolox_m.pth
+#
+# Executar:            python src/main_train.py --config src/configs/config_yolox.yaml
+# Prova local amb CPU: afegir  --fraccio-dades 0.03 --epochs 3
+
+hereta: config.yaml
+
+nom_experiment: yolox_s
+tasca: deteccio
+model_name: yolox
+backbone: yolox_s
+pesos_detector: outputs/models/yolox/yolox_s.pth   # preentrenat amb COCO (no es puja a git)
+normalization: none         # YOLOX normalitza per dins: aquí només píxels de 0 a 1
+img_size: 384               # múltiple de 32. Els detectors treballen millor amb imatges més grans que 224
+batch_size: 16
+lr: 0.00001                  # el detector ve preentrenat sencer: passos petits

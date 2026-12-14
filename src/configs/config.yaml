@@ -1,0 +1,93 @@
+# Configuració d'un experiment. És la configuració COMPLETA (tot el dataset, GPU).
+# Les rutes són relatives a l'arrel del repo.
+#
+# Per a les proves per fases hi ha dos fitxers que HERETEN d'aquest i només
+# canvien el que cal (mostra de dades, mida del lot, èpoques):
+#     config_local.yaml        fase 1: mostra molt petita, CPU
+#     config_gpu_petita.yaml   fase 2: mostra mitjana, GPU petita
+#     config.yaml              fase 3: tot el dataset
+#
+# Executar:  python src/main_train.py --config src/configs/config_local.yaml
+
+# ---------------------------------------------------------------- 1. General
+seed: 42                    # mateixa llavor -> mateixos pesos inicials, mateix ordre, mateixa mostra
+device: auto                # auto = cuda si hi ha GPU NVIDIA, mps si és un Mac, si no cpu
+output_dir: outputs/experiments   # cada execució hi crea una carpeta amb data i hora
+nom_experiment: null        # text que s'afegeix al nom de la carpeta (null = backbone + augmentació)
+
+# ---------------------------------------------------------------- 2. Dades
+data_dir: datasets/ThyroidXL
+split_csv: src/split.csv   # quina imatge va a train / val / test (separat per pacient)
+treure_duplicades: true     # treu les 35 parelles d'imatges idèntiques
+fraccio_dades: 1.0          # fracció dels PACIENTS que es fan servir (1.0 = tots). Es tria per
+                            # pacient i mantenint la proporció de malignes
+num_workers: 0              # processos que llegeixen imatges. Windows: 0. Linux amb GPU: 4 o 8
+
+# ---------------------------------------------------------------- 3. Transformacions
+img_size: 384               # mida de la imatge (quadrada). 384 conserva més detall i costa més
+augment_level: basic        # none | basic | ultrasound  (només afecta train; val i test mai s'augmenten)
+resize_mode: letterbox      # letterbox (manté la proporció, no deforma el nòdul) | stretch
+normalization: imagenet     # imagenet (backbones preentrenats) | thyroidxl | none
+
+# ---------------------------------------------------------------- 4. Model
+tasca: conjunta             # classificacio = només benigne/maligne
+                            # conjunta      = benigne/maligne + caixa del nòdul (dos capçals, la nostra pèrdua)
+                            # deteccio      = un detector complet que calcula la seva pròpia pèrdua (YOLOX)
+model_name: torchvision     # classificacio / conjunta: torchvision | timm | dinov3 | dinov3_hf
+                            # deteccio: yolox
+backbone: resnet50          # torchvision: resnet50, mobilenet_v3_large, efficientnet_b0...
+                            # dinov3: dinov3_vits16, dinov3_vitb16... (repo oficial de Meta)
+                            # dinov3_hf: carpeta del model baixat de Hugging Face (o el seu nom allà)
+                            # yolox: yolox_s | yolox_m | yolox_l
+pretrained: true
+freeze_backbone: false      # true = només s'entrenen els capçals (més ràpid, una mica pitjor)
+dropout: 0.0                # 0 a 0.5: apaga característiques a l'atzar abans dels capçals
+dinov3_repo: null           # només per a dinov3: carpeta del repo oficial clonat
+dinov3_weights: null        # només per a dinov3: fitxer de pesos descarregat
+pesos_detector: null        # només per a deteccio: fitxer .pth preentrenat (outputs/models/yolox/yolox_s.pth)
+# num_classes NO es posa aquí: surt de la pèrdua (ce, weighted_ce, label_smoothing -> 2; bce, focal -> 1)
+
+# ---------------------------------------------------------------- 5. Pèrdua
+loss: weighted_ce           # part de CLASSIFICACIÓ: ce | weighted_ce | label_smoothing | bce | focal
+factor_maligne: 1.0         # cost extra dels falsos negatius (weighted_ce i bce). 1.0 = només equilibrar classes
+label_smoothing: 0.05       # només per a loss: label_smoothing
+focal_gamma: 2.0            # només per a loss: focal
+focal_alpha: -1             # només per a loss: focal (-1 = sense pes; 0.75 = més pes als malignes)
+loss_caixa: l1+giou         # part de DETECCIÓ (tasca: conjunta): l1 | giou | l1+giou
+pes_caixa: 1.0              # pèrdua total = classificació + pes_caixa * detecció
+pes_l1: 5.0                 # dins de la pèrdua de caixa: pes de la part L1
+pes_giou: 2.0               # dins de la pèrdua de caixa: pes de la part GIoU
+
+# ---------------------------------------------------------------- 6. Optimitzador
+optimizer: adamw            # sgd | adam | adamw
+lr: 0.00001                  # mida del pas. adam/adamw: 1e-4 a 3e-4
+weight_decay: 0.001
+backbone_lr_factor: 0.1     # 0.1 = el backbone preentrenat aprèn 10 vegades més a poc a poc que els capçals
+scheduler: cosine           # none | cosine | plateau
+warmup_epochs: 1            # només cosine: èpoques d'escalfament
+plateau_patience: 2         # només plateau: èpoques sense millorar abans de dividir el lr per 10
+
+# ---------------------------------------------------------------- 7. Entrenament
+batch_size: 32
+epochs: 100
+max_lots: null              # prova ràpida: com a màxim N lots per època (null = tots)
+log_cada: 50                # cada quants lots s'imprimeix la pèrdua
+
+# ---------------------------------------------------------------- 8. Millor model i early stopping
+sensibilitat_minima: 0.90   # sensibilitat que s'exigeix en triar el llindar i en comparar models
+# PROVA PER RESNET 50 AMB PARÀMETRES SUGGERITS PER SONIA 4/12/26
+# monitor: val_espec_a_sens   # mètrica que decideix quin és el millor model i quan s'atura:
+monitor: val_auc            #   val_espec_a_sens  especificitat amb sensibilitat >= sensibilitat_minima (com més alta, millor)
+                            #   val_auc           AUC de validació (com més alta, millor)
+                            #   val_loss          pèrdua de validació (com més baixa, millor)
+# patience: 7                 # early stopping: èpoques seguides sense millorar abans d'aturar
+patience: 10
+min_delta: 0.001            # millora mínima perquè compti com a millora (evita perseguir soroll)
+
+# ---------------------------------------------------------------- 9. Avaluació final
+datasets_avaluacio: [val, test]   # conjunts que s'avaluen en acabar: train | val | test
+                            # TN3K (tn3k | tn3k_tot) NO es posa aquí: és el test final i només s'hi
+                            # avalua el model escollit, a mà, amb --datasets val test tn3k (README)
+tta: false                  # true = prediu la imatge tal qual i voltejada, i fa la mitjana
+agregacio_pacient: max      # max (la imatge més sospitosa del pacient) | mitjana
+ic_mostres: 1000            # mostres del bootstrap per als intervals de confiança (0 = no calcular-los)

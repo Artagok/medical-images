@@ -1,0 +1,22 @@
+# Cal tenir torch i torchvision instal·lats (vegeu el README del repo).
+# sense GPU: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+numpy
+pandas
+pillow
+matplotlib
+scikit-learn
+opencv-python
+tensorboard
+jupyter
+albumentations>=2.0 # preprocessat i augmentació (provat amb la 2.0.8)
+torchmetrics        # mAP de detecció (metrics.py)
+pyyaml              # llegir el config.yaml
+# Opcionals, només per a alguns models:
+# timm              # model_name: timm
+# YOLOX (model_name: yolox):
+#   pip install yolox --no-deps
+#   pip install loguru scikit-image tqdm thop ninja tabulate
+#   (--no-deps perquè demana onnx==1.8.1, que no s'instal·la amb Python 3.12 i només serveix per exportar)
+# ultralytics          # entrenar_yolo.py (llicència AGPL-3.0)
+# transformers huggingface_hub   # model_name: dinov3_hf (DINOv3 baixat de Hugging Face; provat amb transformers 5.23)
+# DINOv3 pel repo oficial (model_name: dinov3): no és un paquet. Cal clonar https://github.com/facebookresearch/dinov3 i baixar-ne els pesos

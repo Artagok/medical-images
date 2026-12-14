@@ -1,0 +1,3 @@
+Tanda 20261206-174809: 6 h 36 min en total | GPU: NVIDIA GeForce RTX 4070 Ti
+prova               durada  estat                                               resultats
+resnet50        6 h 36 min  OK                                                  outputs\experiments\20261206-174820_resnet50_basic

@@ -1,0 +1,13 @@
+# YOLOX-M: el mateix que config_yolox.yaml (YOLOX-S) amb una mida més gran.
+#
+# Pesos preentrenats (no es pugen a git):
+#   https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_m.pth
+#   a outputs/models/yolox/yolox_m.pth
+#
+# Executar:  python src/main_train.py --config src/configs/config_yolox_m.yaml
+
+hereta: config_yolox.yaml
+
+nom_experiment: yolox_m
+backbone: yolox_m
+pesos_detector: outputs/models/yolox/yolox_m.pth

@@ -1,0 +1,75 @@
+{
+  "dataset": "tn3k",
+  "extern": true,
+  "n_imatges": 614,
+  "n_pacients": null,
+  "malignes_imatges": 0.38436482084690554,
+  "malignes_pacients": null,
+  "sensibilitat_minima": 0.9,
+  "llindar_triat_a": "val",
+  "tta": false,
+  "per_imatge": {
+    "auc": 0.8039189310375752,
+    "sensibilitat": 0.7754237288135594,
+    "especificitat": 0.6878306878306878,
+    "vpp": 0.6079734219269103,
+    "vpn": 0.8306709265175719,
+    "f1": 0.6815642458100558,
+    "f2": 0.7349397590361446,
+    "accuracy": 0.7214983713355049,
+    "balanced_accuracy": 0.7316272083221236,
+    "threshold": 0.025549650731860392,
+    "vp": 183,
+    "fn": 53,
+    "fp": 118,
+    "vn": 260,
+    "ic95": {
+      "auc": [
+        0.7654491247117933,
+        0.8401121171216978
+      ],
+      "sensibilitat": [
+        0.7198235283508874,
+        0.8303626770956317
+      ],
+      "especificitat": [
+        0.6415057295268201,
+        0.7323097112860892
+      ],
+      "vpp": [
+        0.5503355704697986,
+        0.6645899893503726
+      ],
+      "f2": [
+        0.6852915643200993,
+        0.7802830975385323
+      ]
+    }
+  },
+  "per_pacient": null,
+  "baselines": {
+    "sempre_benigne": {
+      "accuracy": 0.6156351791530945,
+      "sensibilitat": 0.0,
+      "especificitat": 1.0,
+      "auc": 0.5
+    },
+    "sempre_maligne": {
+      "accuracy": 0.38436482084690554,
+      "sensibilitat": 1.0,
+      "especificitat": 0.0,
+      "auc": 0.5
+    }
+  },
+  "deteccio": {
+    "map": 0.2693163752555847,
+    "map_50": 0.5177279114723206,
+    "map_75": 0.24203522503376007,
+    "ap_classe_0": 0.380195677280426,
+    "ap_classe_1": 0.1584370881319046,
+    "map_50_nodul": 0.6715031862258911,
+    "localitzacio": 0.741042345276873,
+    "iou_mitjana": 0.6337960717428596,
+    "sense_deteccio": 0
+  }
+}

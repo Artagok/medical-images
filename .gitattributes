@@ -1,0 +1,3 @@
+# Line endings Windows vs Mac/Linux
+# Avoid diffs from CRLF
+* text=auto eol=lf

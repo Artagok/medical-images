@@ -1,0 +1,25 @@
+# Python
+datasets/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+runs/
+wandb/
+checkpoints/
+
+# Models
+*.pt
+*.pth
+.vscode/
+.idea/
+
+# Old code
+Pau/
+David/
+
+# Other
+prompts/
+scripts/
+
+# Fitxers locals generats (no es pugen). Les imatges de comprovació són a comprovacio/ i SÍ es pugen.
+# **/outputs/

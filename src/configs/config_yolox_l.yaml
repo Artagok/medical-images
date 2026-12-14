@@ -1,0 +1,14 @@
+# YOLOX-L: el mateix que config_yolox.yaml (YOLOX-S) amb una mida més gran.
+#
+# Pesos preentrenats (no es pugen a git):
+#   https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_l.pth
+#   a outputs/models/yolox/yolox_l.pth
+#
+# Executar:  python src/main_train.py --config src/configs/config_yolox_l.yaml
+
+hereta: config_yolox.yaml
+
+nom_experiment: yolox_l
+backbone: yolox_l
+pesos_detector: outputs/models/yolox/yolox_l.pth
+batch_size: 8                # YOLOX-L és el doble de gran que el M: lots més petits perquè hi càpiga a la GPU

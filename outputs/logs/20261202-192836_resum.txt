@@ -1,0 +1,3 @@
+Tanda 20261202-192836: 2 h 21 min en total | GPU: NVIDIA GeForce RTX 4070 Ti
+prova               durada  estat                                               resultats
+dinov3          2 h 21 min  OK                                                  outputs\experiments\20261202-192846_dinov3_vits16

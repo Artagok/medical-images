@@ -1,0 +1,15 @@
+# FASE 2: prova amb una mostra mitjana en una GPU petita.
+# Objectiu: comprovar que l'entrenament aguanta (memòria, temps per època) i
+# que les corbes tenen sentit, abans de llançar-ho amb tot el dataset.
+#
+# Només s'hi posa el que canvia; la resta ve del fitxer de `hereta`.
+# Executar:  python src/main_train.py --config src/configs/config_gpu_petita.yaml
+
+hereta: config.yaml
+
+nom_experiment: gpu_petita
+fraccio_dades: 0.25         # una quarta part dels pacients
+batch_size: 16              # si la GPU es queda sense memòria: baixar a 8
+epochs: 10
+patience: 4
+num_workers: 2

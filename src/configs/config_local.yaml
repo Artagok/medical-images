@@ -1,0 +1,18 @@
+# FASE 1: prova local amb una mostra molt petita, sense GPU.
+# Objectiu: comprovar que totes les peces funcionen juntes i que es generen
+# tots els fitxers de sortida. Els resultats NO són representatius.
+#
+# Només s'hi posa el que canvia; la resta ve del fitxer de `hereta`.
+# Executar:  python src/main_train.py --config src/configs/config_local.yaml
+
+hereta: config.yaml
+
+nom_experiment: local
+device: cpu
+fraccio_dades: 0.03         # ~3 % dels pacients de cada conjunt
+backbone: mobilenet_v3_large  # backbone petit: s'entrena amb CPU en pocs minuts
+batch_size: 16
+epochs: 3
+patience: 3
+log_cada: 5
+ic_mostres: 200

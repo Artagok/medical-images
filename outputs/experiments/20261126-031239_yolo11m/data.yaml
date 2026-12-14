@@ -1,0 +1,7 @@
+path: D:/DAVID_PLAZA/GitLab/medical-images/outputs/experiments/20261126-031239_yolo11m
+train: train.txt
+val: val.txt
+test: test.txt
+names:
+  0: benigne
+  1: maligne

@@ -1,0 +1,28 @@
+# DINOv3 ViT-S/16 com a backbone, amb els nostres dos capçals (classe i caixa).
+# S'entrena amb el nostre bucle i la nostra pèrdua conjunta, com ResNet50.
+#
+# Model baixat de Hugging Face (no es puja a git):
+#   hf download facebook/dinov3-vits16-pretrain-lvd1689m --local-dir outputs/models/dinov3_vits16
+# Cal: pip install -U huggingface_hub transformers  (i haver acceptat la llicència a Hugging Face)
+#
+# Només s'hi posa el que canvia; la resta ve del fitxer de `hereta`.
+# Executar:            python src/main_train.py --config src/configs/config_dinov3.yaml
+# Prova local amb CPU: afegir  --fraccio-dades 0.03 --epochs 3
+
+hereta: config.yaml
+
+nom_experiment: dinov3_vits16
+model_name: dinov3_hf
+backbone: outputs/models/dinov3_vits16   # carpeta del model baixat
+normalization: imagenet     # la que espera DINOv3 (preprocessor_config.json)
+img_size: 384               # múltiple de 16 (la mida dels trossos que mira el transformer)
+# img_size: 512
+lr: 0.00001
+backbone_lr_factor: 0.1     # el backbone ja ve molt ben entrenat: el retoquem 10 vegades més a poc a poc
+# augment_level: ultrasound
+# factor_maligne: 2.0         # cost extra dels falsos negatius (weighted_ce i bce). 1.0 = només equilibrar classes
+# dropout: 0.2                # 0 a 0.5: apaga característiques a l'atzar abans dels capçals
+# Configuració suggerida per Sonia 4/12/26:
+monitor: val_auc
+patience: 10
+epochs: 50
